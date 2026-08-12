@@ -1,1 +1,136 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>منصة التداول الكمي والخوارزمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-emerald-400 mb-2">منصة التداول الكمي الآلي</h1>
+            <p class="text-slate-400">تحليل الأسواق المالية وتنفيذ الاستراتيجيات بناءً على التقاطع الخوارزمي</p>
+        </header>
+
+        <div class="bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-700 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">رمز الأصل (مثال: AAPL, TSLA, BTC-USD)</label>
+                    <input type="text" id="symbol" value="AAPL" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">المتوسط السريع (Short SMA)</label>
+                    <input type="number" id="short_window" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">المتوسط البطيء (Long SMA)</label>
+                    <input type="number" id="long_window" value="50" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+            <button onclick="runBot()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold p-3 rounded-lg transition duration-200">
+                تشغيل البوت وتحليل السوق
+            </button>
+        </div>
+
+        <div id="results" class="bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-700 hidden">
+            <h2 class="text-xl font-semibold mb-4 text-emerald-400">سجل الصفقات وحالة السوق</h2>
+            <div id="logs-container" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        async function runBot() {
+            const symbol = document.getElementById('symbol').value;
+            const short_window = document.getElementById('short_window').value;
+            const long_window = document.getElementById('long_window').value;
+            
+            const resultsDiv = document.getElementById('results');
+            const logsContainer = document.getElementById('logs-container');
+            
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>منصة التداول الكمي والخوارزمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-emerald-400 mb-2">منصة التداول الكمي الآلي</h1>
+            <p class="text-slate-400">تحليل الأسواق المالية وتنفيذ الاستراتيجيات بناءً على التقاطع الخوارزمي</p>
+        </header>
+
+        <div class="bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-700 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">رمز الأصل (مثال: AAPL, TSLA, BTC-USD)</label>
+                    <input type="text" id="symbol" value="AAPL" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">المتوسط السريع (Short SMA)</label>
+                    <input type="number" id="short_window" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-2">المتوسط البطيء (Long SMA)</label>
+                    <input type="number" id="long_window" value="50" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+            <button onclick="runBot()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold p-3 rounded-lg transition duration-200">
+                تشغيل البوت وتحليل السوق
+            </button>
+        </div>
+
+        <div id="results" class="bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-700 hidden">
+            <h2 class="text-xl font-semibold mb-4 text-emerald-400">سجل الصفقات وحالة السوق</h2>
+            <div id="logs-container" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        async function runBot() {
+            const symbol = document.getElementById('symbol').value;
+            const short_window = document.getElementById('short_window').value;
+            const long_window = document.getElementById('long_window').value;
+            
+            const resultsDiv = document.getElementById('results');
+            const logsContainer = document.getElementById('logs-container');
+            
+            logsContainer.innerHTML = '<p class="text-slate-400 text-center">جاري جلب البيانات وتحليل السوق...</p>';
+            resultsDiv.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/run-bot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symbol, short_window, long_window })
+                });
+                
+                const data = await response.json();
+                if(data.error) {
+                    logsContainer.innerHTML = `<p class="text-red-400 text-center">${data.error}</p>`;
+                    return;
+                }
+
+                logsContainer.innerHTML = '';
+                data.logs.forEach(log => {
+                    let badgeColor = 'bg-slate-700 text-slate-300';
+                    if(log.status.includes('شراء')) badgeColor = 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50';
+                    if(log.status.includes('بيع')) badgeColor = 'bg-rose-500/20 text-rose-400 border border-rose-500/50';
+
+                    logsContainer.innerHTML += `
+                        <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800">
+                            <span class="text-slate-400 text-sm">${log.date}</span>
+                            <span class="font-mono text-white">السعر: $${log.price}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeColor}">${log.status}</span>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                logsContainer.innerHTML = `<p class="text-red-400 text-center">حدث خطأ أثناء الاتصال بالخادم.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
